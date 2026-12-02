@@ -70,12 +70,14 @@ flowchart LR
 
 ## Setup
 
-Requires R 4.6 or later. Dependencies are pinned with renv.
+Dependencies are pinned with renv; the lockfile was built with R 4.6.1
+(`DESCRIPTION` declares R >= 4.1.0, but only 4.6 is tested in CI).
 
 ```r
 # from the repository root
 renv::restore()
-devtools::load_all()   # or devtools::install()
+renv::install("devtools")   # dev tool, not in renv.lock
+devtools::load_all()        # or devtools::install()
 ```
 
 On Ubuntu, the packages need `libcurl4-openssl-dev`, `libssl-dev`,
@@ -190,6 +192,12 @@ The data comes from ESPN's public site API (`site.api.espn.com`). That API is
 undocumented and not licensed for redistribution, so treat any data you collect
 as personal, non-commercial research data and do not republish it. The collector
 drops editorial content (`news`, `article`, `videos`) before writing raw files.
+
+## Related
+
+- [nba-modeling](https://github.com/kalebcoleman/nba-modeling) calls
+  `NBAData::nba_update()` to collect new games and the schedule for its live
+  season predictions.
 
 ## License
 
